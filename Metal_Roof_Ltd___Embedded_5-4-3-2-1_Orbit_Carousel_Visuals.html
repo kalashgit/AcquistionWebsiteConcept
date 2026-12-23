@@ -1575,228 +1575,72 @@
     document.addEventListener('DOMContentLoaded', function () {
       // --- 3D Orbit Carousel Data & Exact relativePosition Math ---
       // Exact display order 5, 4, 3, 2, 1 with crisp embedded SVG data-URI compositions
-      const svgSceneUri = (markup) =>
-        'data:image/svg+xml;utf8,' + encodeURIComponent(markup);
-
-      const sceneStandingSeam = svgSceneUri(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
-          <defs>
-            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#8CB4D2"/>
-              <stop offset="100%" stop-color="#D7E4EE"/>
-            </linearGradient>
-            <linearGradient id="seam1" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#222A33"/>
-              <stop offset="50%" stop-color="#36424F"/>
-              <stop offset="100%" stop-color="#1A2026"/>
-            </linearGradient>
-          </defs>
-          <rect width="960" height="600" fill="url(#sky1)"/>
-          <polygon points="0,470 960,115 960,600 0,600" fill="url(#seam1)"/>
-          <g stroke="#6C8196" stroke-width="5" opacity="0.72">
-            <line x1="70" y1="432" x2="960" y2="155"/>
-            <line x1="150" y1="478" x2="960" y2="225"/>
-            <line x1="230" y1="524" x2="960" y2="295"/>
-            <line x1="310" y1="570" x2="960" y2="365"/>
-            <line x1="410" y1="600" x2="960" y2="435"/>
-            <line x1="530" y1="600" x2="960" y2="505"/>
-          </g>
-          <polygon points="110,335 335,262 335,438 110,512" fill="#13171B" stroke="#E86A17" stroke-width="4"/>
-          <polygon points="124,346 322,282 322,424 124,488" fill="#B9D2E4" opacity="0.9"/>
-          <polygon points="625,180 865,102 865,332 625,412" fill="#13171B" stroke="#FF944D" stroke-width="4"/>
-          <polygon points="640,194 850,124 850,316 640,388" fill="#A5C3D8" opacity="0.92"/>
-          <polygon points="0,520 960,400 960,600 0,600" fill="#141210" opacity="0.88"/>
-          <rect x="38" y="38" width="270" height="40" rx="20" fill="#141210" fill-opacity="0.82"/>
-          <text x="173" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">STANDING SEAM · 50-YR</text>
-        </svg>`
-      );
-
-      const sceneSlateGable = svgSceneUri(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
-          <defs>
-            <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#6B7280"/>
-              <stop offset="100%" stop-color="#CBD5E1"/>
-            </linearGradient>
-            <linearGradient id="slate2" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#272B30"/>
-              <stop offset="100%" stop-color="#14171B"/>
-            </linearGradient>
-          </defs>
-          <rect width="960" height="600" fill="url(#sky2)"/>
-          <polygon points="560,115 925,365 925,600 560,600" fill="#EDE7DD"/>
-          <polygon points="735,280 865,370 865,500 735,445" fill="#1F2429" stroke="#E86A17" stroke-width="3"/>
-          <polygon points="560,95 65,455 65,600 560,440" fill="url(#slate2)"/>
-          <g stroke="#4B5563" stroke-width="2" opacity="0.65">
-            <line x1="125" y1="455" x2="560" y2="165"/>
-            <line x1="190" y1="495" x2="560" y2="245"/>
-            <line x1="265" y1="538" x2="560" y2="335"/>
-            <line x1="355" y1="575" x2="560" y2="415"/>
-          </g>
-          <line x1="560" y1="95" x2="65" y2="455" stroke="#FF944D" stroke-width="7"/>
-          <line x1="560" y1="95" x2="925" y2="365" stroke="#141210" stroke-width="10"/>
-          <rect x="38" y="38" width="248" height="40" rx="20" fill="#141210" fill-opacity="0.82"/>
-          <text x="162" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">SLATE GABLE · 40-YR</text>
-        </svg>`
-      );
-
-      const sceneChimneyLead = svgSceneUri(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
-          <defs>
-            <linearGradient id="roof3" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#33383E"/>
-              <stop offset="100%" stop-color="#191C20"/>
-            </linearGradient>
-            <linearGradient id="lead3" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7B848E"/>
-              <stop offset="100%" stop-color="#3F464E"/>
-            </linearGradient>
-          </defs>
-          <rect width="960" height="600" fill="url(#roof3)"/>
-          <g stroke="#525B66" stroke-width="2" opacity="0.45">
-            <line x1="0" y1="120" x2="960" y2="420"/>
-            <line x1="0" y1="240" x2="960" y2="540"/>
-            <line x1="0" y1="360" x2="720" y2="600"/>
-            <line x1="220" y1="0" x2="960" y2="230"/>
-          </g>
-          <polygon points="340,30 630,30 630,320 340,380" fill="#7D3B2B" stroke="#4D2218" stroke-width="4"/>
-          <g stroke="#B87A65" stroke-width="3" opacity="0.55">
-            <line x1="340" y1="85" x2="630" y2="85"/>
-            <line x1="340" y1="140" x2="630" y2="140"/>
-            <line x1="340" y1="195" x2="630" y2="195"/>
-            <line x1="340" y1="250" x2="630" y2="250"/>
-          </g>
-          <polygon points="245,445 340,340 630,305 740,390 495,525" fill="url(#lead3)" stroke="#E86A17" stroke-width="4"/>
-          <polygon points="340,340 495,525 495,360 340,290" fill="#5A626B"/>
-          <rect x="38" y="38" width="268" height="40" rx="20" fill="#141210" fill-opacity="0.82"/>
-          <text x="172" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">LEAD FLASHING · 30-YR</text>
-        </svg>`
-      );
-
-      const sceneDormerTerracotta = svgSceneUri(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
-          <defs>
-            <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#6D96BE"/>
-              <stop offset="100%" stop-color="#DCE7F0"/>
-            </linearGradient>
-            <linearGradient id="tile4" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#C8633E"/>
-              <stop offset="100%" stop-color="#8F3F24"/>
-            </linearGradient>
-          </defs>
-          <rect width="960" height="600" fill="url(#sky4)"/>
-          <polygon points="0,375 960,185 960,600 0,600" fill="url(#tile4)"/>
-          <g stroke="#6D2E19" stroke-width="3" opacity="0.5">
-            <line x1="0" y1="430" x2="960" y2="250"/>
-            <line x1="0" y1="490" x2="960" y2="330"/>
-            <line x1="0" y1="550" x2="960" y2="415"/>
-          </g>
-          <polygon points="215,255 620,175 745,245 745,425 215,495" fill="#F3EFEA" stroke="#7A3820" stroke-width="4"/>
-          <polygon points="185,252 625,155 785,232 620,258 215,320" fill="#5A3326" stroke="#FF944D" stroke-width="3"/>
-          <rect x="265" y="295" width="115" height="125" rx="6" fill="#2A343D"/>
-          <rect x="405" y="275" width="145" height="125" rx="6" fill="#2A343D"/>
-          <rect x="572" y="255" width="115" height="125" rx="6" fill="#2A343D"/>
-          <path d="M565,245 L565,455 L645,515" fill="none" stroke="#C2510C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="38" y="38" width="256" height="40" rx="20" fill="#141210" fill-opacity="0.82"/>
-          <text x="166" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">DORMER SPEC · 35-YR</text>
-        </svg>`
-      );
-
-      const sceneTerracottaRestore = svgSceneUri(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
-          <defs>
-            <linearGradient id="clean5" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#D9724B"/>
-              <stop offset="100%" stop-color="#A34829"/>
-            </linearGradient>
-            <linearGradient id="moss5" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#4A5442"/>
-              <stop offset="100%" stop-color="#282E24"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="480" height="600" fill="url(#clean5)"/>
-          <rect x="480" y="0" width="480" height="600" fill="url(#moss5)"/>
-          <g stroke="#6E2D18" stroke-width="4" opacity="0.55">
-            <line x1="90" y1="0" x2="90" y2="600"/>
-            <line x1="185" y1="0" x2="185" y2="600"/>
-            <line x1="280" y1="0" x2="280" y2="600"/>
-            <line x1="375" y1="0" x2="375" y2="600"/>
-          </g>
-          <g stroke="#1B2018" stroke-width="4" opacity="0.6">
-            <line x1="575" y1="0" x2="575" y2="600"/>
-            <line x1="670" y1="0" x2="670" y2="600"/>
-            <line x1="765" y1="0" x2="765" y2="600"/>
-            <line x1="860" y1="0" x2="860" y2="600"/>
-          </g>
-          <line x1="480" y1="0" x2="480" y2="600" stroke="#FF944D" stroke-width="8"/>
-          <rect x="48" y="42" width="160" height="42" rx="21" fill="#141210" fill-opacity="0.86"/>
-          <text x="128" y="69" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">AFTER</text>
-          <rect x="752" y="42" width="160" height="42" rx="21" fill="#141210" fill-opacity="0.86"/>
-          <text x="832" y="69" fill="#FAF8F6" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">BEFORE</text>
-        </svg>`
-      );
+      const sceneStandingSeam = './IMG_7307.jpeg';
+      const sceneSlateGable = './IMG_7308.jpeg';
+      const sceneChimneyLead = './IMG_7309.jpeg';
+      const sceneDormerTerracotta = './IMG_7310.jpeg';
+      const sceneTerracottaRestore = './IMG_7311.webp';
 
       const projects = [
         {
-          id: 'standing-seam-cladding',
-          tag: '01 · Cladding',
-          title: 'Standing Seam Metal Cladding',
-          subtitle: 'Dark architectural standing seam panels around windows',
-          system: 'Standing Seam Alloy',
-          location: 'Canterbury, Kent',
-          warranty: '50-Yr Warranty',
+          id: 'metal-roof-project-01',
+          tag: '01 · Project',
+          title: 'Architectural Metal Roofing',
+          subtitle: 'Selected project photography',
+          system: 'Metal Roofing & Cladding',
+          location: 'Project details available on request',
+          warranty: 'Project specification on request',
           image: sceneStandingSeam,
           fallback: sceneStandingSeam,
-          description: 'Dark architectural standing seam panels fabricated around recessed glazing in Canterbury with concealed fixings and coastal weather protection.'
+          description: 'Architectural metal roofing and cladding photography. Contact Metal Roof Ltd to discuss the materials, system and requirements for your own project.'
         },
         {
-          id: 'slate-gable-replacement',
-          tag: '02 · Slate Roof',
-          title: 'Slate Gable Roof Replacement',
-          subtitle: 'Dark slate gable roof replacement',
-          system: 'Natural Slate Gable',
-          location: 'Whitstable, Kent',
-          warranty: '40-Yr Warranty',
+          id: 'metal-roof-project-02',
+          tag: '02 · Project',
+          title: 'Standing Seam Roofing',
+          subtitle: 'Selected project photography',
+          system: 'Standing Seam',
+          location: 'Project details available on request',
+          warranty: 'Project specification on request',
           image: sceneSlateGable,
           fallback: sceneSlateGable,
-          description: 'Full dark slate gable roof replacement in Whitstable with renewed verge detailing, breathable sarking, and long-life ridge alignment.'
+          description: 'A selected roofing project image. Contact Metal Roof Ltd for further information about the project and available system options.'
         },
         {
-          id: 'chimney-lead-flashing',
-          tag: '03 · Flashing',
-          title: 'Chimney Lead & Metal Flashing',
-          subtitle: 'Weathered brick chimney with lead/metal flashing',
-          system: 'Formed Lead Flashing',
-          location: 'Herne Bay, Kent',
-          warranty: '30-Yr Warranty',
+          id: 'metal-roof-project-03',
+          tag: '03 · Project',
+          title: 'Metal Roof Detailing',
+          subtitle: 'Selected project photography',
+          system: 'Architectural Metalwork',
+          location: 'Project details available on request',
+          warranty: 'Project specification on request',
           image: sceneChimneyLead,
           fallback: sceneChimneyLead,
-          description: 'Weathered brick chimney stack weatherproofed in Herne Bay with stepped side flashings, back gutter, and deep front apron.'
+          description: 'A selected architectural metalwork image. Discuss your roof details, junctions and material requirements with Metal Roof Ltd.'
         },
         {
-          id: 'dormer-terracotta-work',
-          tag: '04 · Dormer Spec',
-          title: 'Dormer & Terracotta Tile Work',
-          subtitle: 'Dormer window with terracotta tiles & copper/metal pipework',
-          system: 'Dormer & Tile Spec',
-          location: 'Faversham, Kent',
-          warranty: '35-Yr Warranty',
+          id: 'metal-roof-project-04',
+          tag: '04 · Project',
+          title: 'Roof & Facade Work',
+          subtitle: 'Selected project photography',
+          system: 'Roofing & Cladding',
+          location: 'Project details available on request',
+          warranty: 'Project specification on request',
           image: sceneDormerTerracotta,
           fallback: sceneDormerTerracotta,
-          description: 'Dormer window framing, aligned terracotta tile courses, and precision copper/metal rainwater pipework in Faversham.'
+          description: 'A selected roofing and facade image. Contact the team to discuss the appropriate system for your building.'
         },
         {
-          id: 'terracotta-moss-restoration',
-          tag: '05 · Before / After',
-          title: 'Terracotta & Moss Restoration',
-          subtitle: 'Before/after terracotta roof tiles restoration',
-          system: 'Tile Restoration Spec',
-          location: 'Canterbury, Kent',
-          warranty: '25-Yr Warranty',
+          id: 'metal-roof-project-05',
+          tag: '05 · Project',
+          title: 'Architectural Roof Finish',
+          subtitle: 'Selected project photography',
+          system: 'Metal Roofing',
+          location: 'Project details available on request',
+          warranty: 'Project specification on request',
           image: sceneTerracottaRestore,
           fallback: sceneTerracottaRestore,
-          description: 'Before-and-after terracotta roof tile restoration in Canterbury, removing heavy moss growth and sealing courses against future build-up.'
+          description: 'A selected architectural roofing image. Project-specific materials and technical details can be discussed with Metal Roof Ltd.'
         }
       ];
 
