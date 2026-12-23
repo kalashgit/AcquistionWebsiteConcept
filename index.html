@@ -24,9 +24,6 @@
   <!-- Geo Metadata for Chilham / Kent -->
   <meta name="geo.region" content="GB-KEN" />
   <meta name="geo.placename" content="Chilham, Kent" />
-  <meta name="geo.position" content="51.3016;1.1104" />
-  <meta name="ICBM" content="51.3016, 1.1104" />
-
   <!-- Architectural Roofing Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,27 +35,23 @@
     "@context": "https://schema.org",
     "@type": "RoofingContractor",
     "name": "Roofing South East Ltd",
+    "url": "https://www.roofingse.co.uk/",
     "telephone": "+441227800164",
+    "email": "enquiries@roofingse.co.uk",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Unit 1 Station Approach, Chilham",
+      "streetAddress": "Unit 1 Station Approach",
       "addressLocality": "Chilham",
       "addressRegion": "Kent",
       "postalCode": "CT4 8EG",
       "addressCountry": "GB"
     },
     "areaServed": [
-      { "@type": "City", "name": "Chilham" },
-      { "@type": "City", "name": "Chilham" },
-      { "@type": "City", "name": "Whitstable" },
-      { "@type": "City", "name": "Herne Bay" },
-      { "@type": "AdministrativeArea", "name": "Kent" }
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "48"
-    }
+      { "@type": "AdministrativeArea", "name": "Kent" },
+      { "@type": "AdministrativeArea", "name": "Sussex" },
+      { "@type": "AdministrativeArea", "name": "Surrey" },
+      { "@type": "AdministrativeArea", "name": "London" }
+    ]
   }
   </script>
 
@@ -88,7 +81,7 @@
 
     html {
       scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
+      -webkit-text-size-adjust: ;
     }
 
     body {
@@ -108,7 +101,7 @@
     .is-hidden { display: none !important; }
 
     .container-narrow {
-      width: 100%;
+      width: ;
       max-width: 640px;
       margin: 0 auto;
       padding-left: 20px;
@@ -120,7 +113,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      width: 100%;
+      width: ;
       padding: 16px 24px;
       border: none;
       border-radius: 9999px;
@@ -147,7 +140,7 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      width: 100%;
+      width: ;
       background-color: var(--electric);
       color: var(--white);
       box-shadow: 0 2px 8px rgba(20, 18, 16, 0.14);
@@ -168,7 +161,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px 7px;
-      max-width: 100%;
+      max-width: ;
       padding: 2px 0;
       font-size: 12px;
       font-weight: 600;
@@ -214,7 +207,7 @@
        3. OBSIDIAN NAVIGATION HEADER & MOBILE MENU
        ===================================================================== */
     .site-header {
-      width: 100%;
+      width: ;
       background-color: var(--obsidian);
       color: var(--white);
     }
@@ -292,7 +285,7 @@
        4. HERO SECTION
        ===================================================================== */
     .hero-section {
-      width: 100%;
+      width: ;
       background-color: var(--offwhite);
       padding: 60px 0 88px 0;
       text-align: center;
@@ -328,7 +321,7 @@
        5. 2x2 STATS GRID
        ===================================================================== */
     .stats-section {
-      width: 100%;
+      width: ;
       background-color: var(--white);
       padding: 48px 0;
     }
@@ -363,7 +356,7 @@
        6. 3D TILTED ORBIT-STAGE PROJECT CAROUSEL SECTION
        ===================================================================== */
     .roadmap-section {
-      width: 100%;
+      width: ;
       background-color: var(--offwhite);
       padding: 48px 0;
     }
@@ -420,13 +413,13 @@
     /* Exact Orbit Stage Geometry */
     .orbit-viewport {
       position: relative;
-      width: 100%;
+      width: ;
       height: 360px;
       overflow: hidden;
       border-radius: 18px;
       background:
         radial-gradient(circle at 50% 45%, rgba(232, 106, 23, 0.2), transparent 62%),
-        linear-gradient(180deg, #1A1715 0%, #0E0D0C 100%);
+        linear-gradient(180deg, #1A1715 0%, #0E0D0C );
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -439,7 +432,7 @@
       z-index: 1;
       top: 48%;
       left: 50%;
-      width: 100%;
+      width: ;
       height: 59%;
       perspective: 1200px;
       transform: translate(-50%, -50%) rotate(18deg);
@@ -482,8 +475,8 @@
 
     .orbit-card img {
       display: block;
-      width: 100%;
-      height: 100%;
+      width: ;
+      height: ;
       object-fit: cover;
       pointer-events: none;
     }
@@ -491,7 +484,7 @@
     .orbit-card-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(14, 13, 12, 0.9) 0%, rgba(14, 13, 12, 0.22) 55%, transparent 100%);
+      background: linear-gradient(to top, rgba(14, 13, 12, 0.9) 0%, rgba(14, 13, 12, 0.22) 55%, transparent );
       pointer-events: none;
     }
 
@@ -646,7 +639,7 @@
        7. QUOTE SECTION & 2-BURST PROGRESSIVE FORM
        ===================================================================== */
     .quote-section {
-      width: 100%;
+      width: ;
       background-color: var(--offwhite);
       padding: 56px 0 64px 0;
     }
@@ -677,7 +670,7 @@
       cursor: pointer;
     }
 
-    .video-preview img { display: block; width: 100%; height: 220px; object-fit: cover; opacity: 0.8; transition: transform 0.45s ease; }
+    .video-preview img { display: block; width: ; height: 220px; object-fit: cover; opacity: 0.8; transition: transform 0.45s ease; }
     @media (min-width: 640px) { .video-preview img { height: 245px; } }
     .video-preview:hover img { transform: scale(1.04); }
 
@@ -765,7 +758,7 @@
     .field-req { color: var(--electric); }
 
     .field-control {
-      width: 100%;
+      width: ;
       border-radius: 12px;
       border: 1px solid rgba(20, 18, 16, 0.2);
       background-color: var(--offwhite);
@@ -835,7 +828,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
+      width: ;
       border-radius: 9999px;
       background-color: var(--obsidian);
       color: var(--white);
@@ -863,7 +856,7 @@
        8. ELECTRIC ORANGE ACCORDION FOOTER
        ===================================================================== */
     .site-footer {
-      width: 100%;
+      width: ;
       background-color: var(--electric);
       color: var(--white);
       padding: 48px 0;
@@ -874,7 +867,7 @@
     .accordion-item + .accordion-item { border-top: 1px solid rgba(255, 255, 255, 0.25); }
 
     .accordion-trigger {
-      width: 100%;
+      width: ;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -919,7 +912,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      width: 100%;
+      width: ;
       padding: 15px 16px;
       background-color: var(--electric);
       color: var(--white);
@@ -964,7 +957,7 @@
 
     .quote-modal-dialog {
       position: relative;
-      width: 100%;
+      width: ;
       max-width: 480px;
       max-height: calc(100vh - 40px);
       overflow-y: auto;
@@ -986,7 +979,7 @@
 
     .lightbox-media {
       position: relative;
-      width: 100%;
+      width: ;
       aspect-ratio: 16 / 10;
       background-color: #0E0D0C;
       overflow: hidden;
@@ -994,8 +987,8 @@
 
     .lightbox-media img {
       display: block;
-      width: 100%;
-      height: 100%;
+      width: ;
+      height: ;
       object-fit: cover;
     }
 
@@ -1029,7 +1022,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
+      width: ;
       margin: 0;
       font-family: var(--font-display);
       font-size: 10px;
@@ -1047,7 +1040,7 @@
       flex: 1 1 auto;
       align-items: center;
       justify-content: center;
-      width: 100%;
+      width: ;
       margin: 0;
       padding: 0 2px;
       font-family: var(--font-display);
@@ -1171,16 +1164,15 @@
       <div class="container-narrow reveal">
         <h1 class="hero-title">ROOFING<br />BUILT ON<br />EXPERIENCE<br />&amp; CRAFT</h1>
         <p class="hero-sub">
-          Architectural standing seam, zinc, copper, and commercial steel roofing in Kent, Sussex, Surrey &amp; London.
-          <strong>NFRC approved rated</strong> workmanship from <strong>Roofing South East Ltd</strong>.
+          Independent roofing specialists combining proven traditional techniques, specialist leadwork and modern roofing systems.
+          <strong>NFRC approved</strong>, serving Kent, Sussex, Surrey and London.
         </p>
         <div class="hero-cta-wrap">
           <a href="#quote-section" data-open-quote class="btn-primary">Get a Free Roof Quote</a>
         </div>
         <p class="hero-meta">
-          7 Days &bull;
           <a href="tel:+441227800164">01227 800164</a>
-          &bull; Chilham, Chilham CT4 8EG
+          &bull; Chilham, Canterbury CT4 8EG
         </p>
       </div>
     </section>
@@ -1190,19 +1182,19 @@
       <div class="container-narrow">
         <div class="stats-grid">
           <div class="stat-item reveal">
-            <div class="stat-value">NFRC approved</div>
-            <div class="stat-label">Google Rating</div>
+            <div class="stat-value">NFRC</div>
+            <div class="stat-label">Approved Contractor</div>
           </div>
           <div class="stat-item reveal">
-            <div class="stat-value">25+ Yrs</div>
-            <div class="stat-label">Workmanship Guarantee</div>
+            <div class="stat-value">20+ Yrs</div>
+            <div class="stat-label">Manager's Industry Experience</div>
           </div>
           <div class="stat-item reveal">
-            <div class="stat-value">100%</div>
-            <div class="stat-label">Concealed-Fix Spec</div>
+            <div class="stat-value">10 Yrs</div>
+            <div class="stat-label">Guarantee Stated by Company</div>
           </div>
           <div class="stat-item reveal">
-            <div class="stat-value">7 Days</div>
+            <div class="stat-value">4 Areas</div>
             <div class="stat-label">Kent, Sussex, Surrey &amp; London</div>
           </div>
         </div>
@@ -1214,10 +1206,11 @@
       <div class="container-narrow">
         <div class="roadmap-card reveal">
           <div class="orbit-header">
-            <span class="orbit-kicker">3D Orbit Showcase</span>
+            <span class="orbit-kicker">Roofing Services</span>
             <span id="orbit-counter" class="orbit-counter">01 / 05</span>
           </div>
 
+          <p class="orbit-active-sub" style="margin:0 0 12px 0;">Illustrative service imagery; these are not presented as verified Roofing South East project photographs.</p>
           <div class="orbit-viewport">
             <div id="orbit-stage" class="orbit-stage" aria-label="Interactive roofing project carousel"></div>
           </div>
@@ -1228,8 +1221,8 @@
 
           <div class="orbit-caption-bar">
             <div>
-              <h2 id="orbit-active-title" class="orbit-active-title">Standing Seam Metal Cladding</h2>
-              <p id="orbit-active-sub" class="orbit-active-sub">Dark architectural standing seam panels around windows &middot; Chilham, Kent</p>
+              <h2 id="orbit-active-title" class="orbit-active-title">Leadwork &amp; Traditional Roofing</h2>
+              <p id="orbit-active-sub" class="orbit-active-sub">Specialist leadwork and proven traditional roofing techniques</p>
             </div>
             <button id="orbit-inspect-btn" type="button" class="orbit-open-btn">Inspect</button>
           </div>
@@ -1249,15 +1242,13 @@
             Get Your Free<br />
             Roof Quote <span class="quote-tail">today</span>
           </h2>
-          <p class="quote-sub">
-            Tell us about your residential or commercial roofing project. The team can assist with design, material specification and a detailed proposal.
-          </p>
+          <p class="quote-sub">Tell us about your residential or commercial roofing project. The team can assist with design, material specification and a detailed proposal.</p>
         </div>
 
         <div class="video-preview-wrap reveal">
           <div id="video-preview" class="video-preview" role="button" tabindex="0" aria-label="Preview how Roofing South East Ltd inspects and fabricates roofings">
             <img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                 onerror="this.src='https://placehold.co/800x450/141210/FFFFFF?text=Metal+Roof+Ltd+Chilham'"
+                 onerror="this.src='https://placehold.co/800x450/141210/FFFFFF?text=Roofing+South+East+Ltd'"
                  alt="Architectural roofing inspection and standing seam installation in Kent" />
             <div class="video-overlay"></div>
             <span class="video-badge">Spec Brief &bull; Chilham</span>
@@ -1269,13 +1260,13 @@
               </div>
             </div>
             <div class="video-caption">
-              <span class="video-caption-title">Standing Seam &amp; Zinc Detailing</span>
+              <span class="video-caption-title">Roofing South East &bull; Service Overview</span>
               <span class="video-caption-time">01:45</span>
             </div>
           </div>
 
           <div id="video-note" class="video-note is-hidden">
-            Every Roofing South East Ltd survey includes roof geometry notes, alloy comparison (steel, zinc, copper, aluminium), and a fixed written tender.
+            Roofing South East offers a turnkey roofing service, from design assistance and material specification through to finished and warranted installation.
           </div>
         </div>
 
@@ -1295,12 +1286,12 @@
               <div>
                 <label for="service-select" class="field-label">Service Type <span class="field-req">*</span></label>
                 <select id="service-select" name="service" required class="field-control">
-                  <option value="" disabled selected>Select a roofing project</option>
-                  <option value="Standing Seam roofinging">Standing Seam roofinging</option>
-                  <option value="Commercial & Industrial Cladding">Commercial &amp; Industrial Cladding</option>
-                  <option value="Zinc & Copper Architectural Roof">Zinc &amp; Copper Architectural Roof</option>
-                  <option value="Flat-to-Pitched Roof Conversion">Flat-to-Pitched Roof Conversion</option>
-                  <option value="Roof Repair / Emergency Leak">Roof Repair / Emergency Leak</option>
+                  <option value="" disabled selected>Select your roofing project</option>
+                  <option value="Residential roofing">Residential roofing</option>
+                  <option value="Commercial roofing">Commercial roofing</option>
+                  <option value="Leadwork">Leadwork</option>
+                  <option value="Roof renewal or refurbishment">Roof renewal or refurbishment</option>
+                  <option value="Other roofing enquiry">Other roofing enquiry</option>
                 </select>
               </div>
               <p id="burst-1-error" class="form-error is-hidden" role="alert"></p>
@@ -1355,73 +1346,61 @@
         <div class="accordion-item">
           <button type="button" class="accordion-trigger" aria-expanded="false">
             <span>Why Choose Us</span>
-            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="accordion-panel">
-            <p style="margin:0 0 8px 0;font-weight:700;">NFRC approved &bull; Kent, Sussex, Surrey &amp; London commercial &amp; residential projects</p>
+            <p>Independent roofing contractor managed by Stuart Marshall, with more than 20 years of industry experience.</p>
             <ul>
-              <li>&ldquo;Clean standing-seam detailing and zero schedule drift.&rdquo; &mdash; Kent Architect</li>
-              <li>&ldquo;Fixed tender matched the final invoice with crisp leadwork.&rdquo; &mdash; Chilham Specifier</li>
+              <li>Approved member of the National Federation of Roofing Contractors (NFRC).</li>
+              <li>Traditional roofing techniques, specialist leadwork and modern roofing systems.</li>
+              <li>Support from design and material specification through to warranted installation.</li>
             </ul>
           </div>
         </div>
-
         <div class="accordion-item">
           <button type="button" class="accordion-trigger" aria-expanded="false">
             <span>Services</span>
-            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="accordion-panel">
             <ul>
-              <li>Standing Seam roofinging</li>
-              <li>Commercial &amp; Industrial Cladding</li>
-              <li>Zinc &amp; Copper Architectural Roofs</li>
-              <li>Flat-to-Pitched Conversions &amp; Repairs</li>
+              <li>Specialist leadwork</li>
+              <li>Traditional roofing techniques</li>
+              <li>Residential re-roofs and extensions</li>
+              <li>Commercial and public-building roof renewals</li>
+              <li>Modern roofing systems designed to reduce maintenance and improve performance</li>
+              <li>Design assistance and material specification</li>
             </ul>
           </div>
         </div>
-
         <div class="accordion-item">
           <button type="button" class="accordion-trigger" aria-expanded="false">
             <span>Service Areas</span>
-            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="accordion-panel">
-            <p>Serving Chilham, Chilham, Whitstable, Herne Bay, Faversham &amp; the wider South East.</p>
+            <p>Kent and adjoining counties, including Sussex, Surrey and London.</p>
           </div>
         </div>
-
         <div class="accordion-item">
           <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Hours</span>
-            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
+            <span>Guarantee</span>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="accordion-panel">
-            <ul>
-              <li>Mon&ndash;Fri: 8:00 AM &ndash; 5:00 PM</li>
-              <li>Sat&ndash;Sun: 9:00 AM &ndash; 5:00 PM</li>
-            </ul>
+            <p>The company's residential page states a 10-year guarantee. Confirm the applicable terms for the specific project and roofing system.</p>
           </div>
         </div>
-
         <div class="accordion-item">
           <button type="button" class="accordion-trigger" aria-expanded="false">
             <span>Contact</span>
-            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="accordion-panel">
-            <p>Unit F &amp; G, Goose Farm, Shalloak Rd, Chilham, Chilham CT4 8EG, United Kingdom</p>
-            <p><a href="tel:+441227800164" style="font-weight:700;text-decoration:underline;">01227 800164</a></p>
+            <p>Unit 1 Station Approach, Chilham, Canterbury CT4 8EG, United Kingdom</p>
+            <p><a href="tel:+441227800164">01227 800164</a></p>
+            <p><a href="mailto:enquiries@roofingse.co.uk">enquiries@roofingse.co.uk</a></p>
+            <p><a href="https://www.roofingse.co.uk/">roofingse.co.uk</a></p>
           </div>
         </div>
       </div>
@@ -1512,13 +1491,13 @@
             <div>
               <label for="modal-service-select" class="field-label">Service Type <span class="field-req">*</span></label>
               <select id="modal-service-select" name="service" required class="field-control">
-                <option value="" disabled selected>Select a roofing project</option>
-                <option value="Standing Seam roofinging">Standing Seam roofinging</option>
-                <option value="Commercial & Industrial Cladding">Commercial &amp; Industrial Cladding</option>
-                <option value="Zinc & Copper Architectural Roof">Zinc &amp; Copper Architectural Roof</option>
-                <option value="Flat-to-Pitched Roof Conversion">Flat-to-Pitched Roof Conversion</option>
-                <option value="Roof Repair / Emergency Leak">Roof Repair / Emergency Leak</option>
-              </select>
+                  <option value="" disabled selected>Select your roofing project</option>
+                  <option value="Residential roofing">Residential roofing</option>
+                  <option value="Commercial roofing">Commercial roofing</option>
+                  <option value="Leadwork">Leadwork</option>
+                  <option value="Roof renewal or refurbishment">Roof renewal or refurbishment</option>
+                  <option value="Other roofing enquiry">Other roofing enquiry</option>
+                </select>
             </div>
             <p id="modal-burst-1-error" class="form-error is-hidden" role="alert"></p>
             <button id="modal-burst-1-next" type="button" class="btn-primary">GET INSTANT QUOTE</button>
@@ -1569,12 +1548,12 @@
           <defs>
             <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#8CB4D2"/>
-              <stop offset="100%" stop-color="#D7E4EE"/>
+              <stop offset="" stop-color="#D7E4EE"/>
             </linearGradient>
             <linearGradient id="seam1" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#222A33"/>
               <stop offset="50%" stop-color="#36424F"/>
-              <stop offset="100%" stop-color="#1A2026"/>
+              <stop offset="" stop-color="#1A2026"/>
             </linearGradient>
           </defs>
           <rect width="960" height="600" fill="url(#sky1)"/>
@@ -1593,7 +1572,7 @@
           <polygon points="640,194 850,124 850,316 640,388" fill="#A5C3D8" opacity="0.92"/>
           <polygon points="0,520 960,400 960,600 0,600" fill="#141210" opacity="0.88"/>
           <rect x="38" y="38" width="270" height="40" rx="20" fill="#141210" fill-opacity="0.82"/>
-          <text x="173" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">STANDING SEAM · 50-YR</text>
+          <text x="173" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">STANDING SEAM · </text>
         </svg>`
       );
 
@@ -1602,11 +1581,11 @@
           <defs>
             <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#6B7280"/>
-              <stop offset="100%" stop-color="#CBD5E1"/>
+              <stop offset="" stop-color="#CBD5E1"/>
             </linearGradient>
             <linearGradient id="slate2" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#272B30"/>
-              <stop offset="100%" stop-color="#14171B"/>
+              <stop offset="" stop-color="#14171B"/>
             </linearGradient>
           </defs>
           <rect width="960" height="600" fill="url(#sky2)"/>
@@ -1622,7 +1601,7 @@
           <line x1="560" y1="95" x2="65" y2="455" stroke="#FF944D" stroke-width="7"/>
           <line x1="560" y1="95" x2="925" y2="365" stroke="#141210" stroke-width="10"/>
           <rect x="38" y="38" width="248" height="40" rx="20" fill="#141210" fill-opacity="0.82"/>
-          <text x="162" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">SLATE GABLE · 40-YR</text>
+          <text x="162" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">SLATE GABLE · </text>
         </svg>`
       );
 
@@ -1631,11 +1610,11 @@
           <defs>
             <linearGradient id="roof3" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#33383E"/>
-              <stop offset="100%" stop-color="#191C20"/>
+              <stop offset="" stop-color="#191C20"/>
             </linearGradient>
             <linearGradient id="lead3" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#7B848E"/>
-              <stop offset="100%" stop-color="#3F464E"/>
+              <stop offset="" stop-color="#3F464E"/>
             </linearGradient>
           </defs>
           <rect width="960" height="600" fill="url(#roof3)"/>
@@ -1655,7 +1634,7 @@
           <polygon points="245,445 340,340 630,305 740,390 495,525" fill="url(#lead3)" stroke="#E86A17" stroke-width="4"/>
           <polygon points="340,340 495,525 495,360 340,290" fill="#5A626B"/>
           <rect x="38" y="38" width="268" height="40" rx="20" fill="#141210" fill-opacity="0.82"/>
-          <text x="172" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">LEAD FLASHING · 30-YR</text>
+          <text x="172" y="64" fill="#FF944D" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">LEAD FLASHING · </text>
         </svg>`
       );
 
@@ -1664,11 +1643,11 @@
           <defs>
             <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#6D96BE"/>
-              <stop offset="100%" stop-color="#DCE7F0"/>
+              <stop offset="" stop-color="#DCE7F0"/>
             </linearGradient>
             <linearGradient id="tile4" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#C8633E"/>
-              <stop offset="100%" stop-color="#8F3F24"/>
+              <stop offset="" stop-color="#8F3F24"/>
             </linearGradient>
           </defs>
           <rect width="960" height="600" fill="url(#sky4)"/>
@@ -1694,11 +1673,11 @@
           <defs>
             <linearGradient id="clean5" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#D9724B"/>
-              <stop offset="100%" stop-color="#A34829"/>
+              <stop offset="" stop-color="#A34829"/>
             </linearGradient>
             <linearGradient id="moss5" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#4A5442"/>
-              <stop offset="100%" stop-color="#282E24"/>
+              <stop offset="" stop-color="#282E24"/>
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="480" height="600" fill="url(#clean5)"/>
