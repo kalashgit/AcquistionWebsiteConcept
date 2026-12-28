@@ -1125,6 +1125,40 @@
     .quote-modal-sub { margin: 6px 0 0 0; font-size: 13.5px; font-weight: 500; opacity: 0.8; }
 
     .quote-modal .success-card { margin-top: 0; border: none; box-shadow: none; padding: 12px 4px 4px 4px; }
+
+    /* Tactile spring press & detent feedback */
+    .btn-primary,
+    .orbit-nav-btn,
+    .orbit-open-btn,
+    .bottom-call-link,
+    .accordion-trigger {
+      transition:
+        transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .btn-primary:active,
+    .bottom-call-link:active,
+    .orbit-open-btn:active {
+      transform: scale(0.96);
+    }
+
+    .orbit-nav-btn:active {
+      transform: scale(0.91);
+    }
+
+    /* Error micro-shake for empty required fields */
+    @keyframes tactile-shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .is-shaking {
+      animation: tactile-shake 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
   </style>
 </head>
 <body>
@@ -2182,6 +2216,66 @@
         err2Id: 'modal-burst-2-error', nameId: 'modal-name-input', phoneId: 'modal-phone-input',
         serviceId: 'modal-service-select', postId: 'modal-postcode-input', successId: 'modal-form-success',
         summaryId: 'modal-summary-text', resetId: 'modal-reset-form'
+      });
+
+      // --- Haptics & Visual Tactile Engine ---
+      const haptic = {
+        light: () => navigator.vibrate?.(10),
+        medium: () => navigator.vibrate?.(20),
+        success: () => navigator.vibrate?.([15, 40, 25]),
+        error: () => navigator.vibrate?.([30, 30, 30])
+      };
+
+      function shakeElement(el) {
+        if (!el) return;
+        el.classList.remove('is-shaking');
+        void el.offsetWidth;
+        el.classList.add('is-shaking');
+        el.addEventListener('animationend', () => el.classList.remove('is-shaking'), { once: true });
+      }
+
+      document.getElementById('orbit-prev')?.addEventListener('click', () => haptic.light());
+      document.getElementById('orbit-next')?.addEventListener('click', () => haptic.light());
+      document.getElementById('orbit-dots')?.addEventListener('click', (e) => {
+        if (e.target.closest('.orbit-dot')) haptic.light();
+      });
+      document.getElementById('orbit-inspect-btn')?.addEventListener('click', () => haptic.medium());
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('a[href="#quote-section"], [data-open-quote]')) haptic.medium();
+        if (e.target.closest('.accordion-trigger')) haptic.light();
+      });
+
+      ['burst-1-next', 'modal-burst-1-next'].forEach((btnId) => {
+        document.getElementById(btnId)?.addEventListener('click', () => {
+          const isModal = btnId.startsWith('modal-');
+          const errEl = document.getElementById(isModal ? 'modal-burst-1-error' : 'burst-1-error');
+          const burstEl = document.getElementById(isModal ? 'modal-burst-1' : 'burst-1');
+          setTimeout(() => {
+            if (errEl && !errEl.classList.contains('is-hidden')) {
+              haptic.error();
+              shakeElement(burstEl);
+            } else {
+              haptic.medium();
+            }
+          }, 0);
+        });
+      });
+
+      ['quote-form', 'modal-quote-form'].forEach((formId) => {
+        document.getElementById(formId)?.addEventListener('submit', () => {
+          const isModal = formId.startsWith('modal-');
+          const errEl = document.getElementById(isModal ? 'modal-burst-2-error' : 'burst-2-error');
+          const burstEl = document.getElementById(isModal ? 'modal-burst-2' : 'burst-2');
+          setTimeout(() => {
+            if (errEl && !errEl.classList.contains('is-hidden')) {
+              haptic.error();
+              shakeElement(burstEl);
+            } else {
+              haptic.success();
+            }
+          }, 0);
+        });
       });
 
       // Footer accordions
