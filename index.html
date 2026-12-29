@@ -894,9 +894,9 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: var(--visual-viewport-bottom-offset, 0px);
       z-index: 950;
-      background-color: var(--obsidian);
+      background-color: var(--electric);
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 -8px 24px rgba(20, 18, 16, 0.28);
     }
@@ -914,9 +914,16 @@
       font-size: 14.5px;
       font-weight: 700;
       letter-spacing: 0.03em;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .bottom-call-link:hover { background-color: var(--electric-dark); }
+    @media (hover: hover) and (pointer: fine) {
+      .bottom-call-link:hover { background-color: var(--electric-dark); }
+    }
+
+    .bottom-call-link:active { background-color: var(--electric); }
+    .bottom-call-link:focus-visible { outline: 3px solid var(--obsidian); outline-offset: -3px; }
 
     /* =====================================================================
        10. SAFE SCROLL REVEAL
@@ -2163,6 +2170,30 @@
         revealAll();
       }
     });
+  </script>
+  <script>
+    (function () {
+      var callBar = document.querySelector('.bottom-call-bar');
+      var viewport = window.visualViewport;
+      if (!callBar || !viewport) return;
+
+      var framePending = false;
+      function syncCallBarPosition() {
+        if (framePending) return;
+        framePending = true;
+        window.requestAnimationFrame(function () {
+          framePending = false;
+          var viewportBottom = viewport.offsetTop + viewport.height;
+          var offset = Math.max(0, document.documentElement.clientHeight - viewportBottom);
+          callBar.style.setProperty('--visual-viewport-bottom-offset', offset + 'px');
+        });
+      }
+
+      viewport.addEventListener('resize', syncCallBarPosition);
+      viewport.addEventListener('scroll', syncCallBarPosition);
+      window.addEventListener('resize', syncCallBarPosition);
+      syncCallBarPosition();
+    }());
   </script>
 </body>
 </html>
