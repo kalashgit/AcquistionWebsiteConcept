@@ -410,7 +410,7 @@
       color: rgba(255, 255, 255, 0.72);
     }
 
-    /* Exact Orbit Stage Geometry */
+    /* Full-frame carousel geometry */
     .orbit-viewport {
       position: relative;
       width: 100%;
@@ -430,13 +430,9 @@
     .orbit-stage {
       position: absolute;
       z-index: 1;
-      top: 48%;
-      left: 50%;
+      inset: 0;
       width: 100%;
-      height: 59%;
-      perspective: 1200px;
-      transform: translate(-50%, -50%) rotate(18deg);
-      transform-style: preserve-3d;
+      height: 100%;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
@@ -444,33 +440,31 @@
 
     .orbit-card {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(62vw, 360px);
-      height: 270px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background-color: #1D1A18;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       cursor: pointer;
-      opacity: var(--card-opacity, 1);
-      transform:
-        translate3d(calc(-50% + var(--offset-x, 0px)), calc(-50% + var(--offset-y, 0px)), var(--offset-z, 0px))
-        rotateZ(var(--rotation, 0deg))
-        rotateY(var(--rotation-y, 0deg))
-        scale(var(--card-scale, 1));
-      transform-style: preserve-3d;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(var(--slide-offset, 100%));
       transition:
-        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.42s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease,
         border-color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
     .orbit-card.is-active {
+      opacity: 1;
+      pointer-events: auto;
       border-color: var(--electric-soft);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(124, 58, 237, 0.45);
+      transform: translateX(0);
     }
 
     .orbit-card img {
@@ -1764,32 +1758,6 @@
         }
       ];
 
-      const positions = {
-        '-2': { x: -0.92, y: -44 },
-        '-1': { x: -0.52, y: -20 },
-        0: { x: 0, y: 0 },
-        1: { x: 0.52, y: 20 },
-        2: { x: 0.92, y: 44 }
-      };
-
-      function relativePosition(index, active) {
-        const half = Math.floor(projects.length / 2);
-        const relative = ((index - active + projects.length + half) % projects.length) - half;
-        const magnitude = Math.abs(relative);
-        const position = positions[relative] ?? { x: Math.sign(relative) * 0.98, y: relative < 0 ? -58 : 58 };
-
-        return {
-          ...position,
-          distance: magnitude,
-          z: -magnitude * 110,
-          scale: Math.max(0.52, 1 - magnitude * 0.16),
-          rotateZ: relative * -5.5,
-          rotateY: Math.max(-46, Math.min(46, -relative * 24)),
-          zIndex: 30 - Math.round(magnitude * 6),
-          opacity: magnitude === 0 ? 1 : magnitude <= 1 ? 0.9 : magnitude <= 2 ? 0.68 : 0.38
-        };
-      }
-
       const orbitStage = document.getElementById('orbit-stage');
       const orbitDots = document.getElementById('orbit-dots');
       const orbitCounter = document.getElementById('orbit-counter');
@@ -1891,22 +1859,15 @@
 
       function renderOrbit() {
         if (!orbitStage) return;
-        const stageWidth = orbitStage.clientWidth || window.innerWidth;
-        const offsetXScale = Math.min(stageWidth * 0.28, 155);
+        const half = Math.floor(projects.length / 2);
 
         orbitCards.forEach((card, idx) => {
-          const pos = relativePosition(idx, activeIndex);
-          card.classList.toggle('is-active', idx === activeIndex);
-          card.style.setProperty('--offset-x', (pos.x * offsetXScale).toFixed(1) + 'px');
-          card.style.setProperty('--offset-y', pos.y + 'px');
-          card.style.setProperty('--offset-z', pos.z + 'px');
-          card.style.setProperty('--rotation', pos.rotateZ + 'deg');
-          card.style.setProperty('--rotation-y', pos.rotateY + 'deg');
-          card.style.setProperty('--card-scale', String(pos.scale));
-          card.style.setProperty('--card-opacity', String(pos.opacity));
-          card.style.zIndex = String(pos.zIndex);
-          card.style.pointerEvents = pos.distance > 2 ? 'none' : 'auto';
-          card.setAttribute('tabindex', idx === activeIndex ? '0' : '-1');
+          const offset = ((idx - activeIndex + projects.length + half) % projects.length) - half;
+          card.classList.toggle('is-active', offset === 0);
+          card.style.setProperty('--slide-offset', (offset * 100) + '%');
+          card.style.zIndex = offset === 0 ? '1' : '0';
+          card.setAttribute('aria-hidden', String(offset !== 0));
+          card.setAttribute('tabindex', offset === 0 ? '0' : '-1');
         });
 
         const current = projects[activeIndex];
