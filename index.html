@@ -81,6 +81,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
       -webkit-text-size-adjust: ;
     }
 
@@ -92,7 +93,6 @@
       background-color: var(--white);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -894,8 +894,9 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: var(--visual-viewport-bottom-offset, 0px);
-      z-index: 950;
+      bottom: 0;
+      z-index: 9999;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
       background-color: var(--electric);
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 -8px 24px rgba(20, 18, 16, 0.28);
@@ -907,7 +908,7 @@
       justify-content: center;
       gap: 8px;
       width: ;
-      padding: 15px 16px calc(15px + env(safe-area-inset-bottom, 0px));
+      padding: 15px 16px;
       background-color: var(--electric);
       color: var(--white);
       font-family: var(--font-display);
@@ -916,13 +917,19 @@
       letter-spacing: 0.03em;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 80ms ease, box-shadow 80ms ease;
     }
 
     @media (hover: hover) and (pointer: fine) {
       .bottom-call-link:hover { background-color: var(--electric-dark); }
     }
 
-    .bottom-call-link:active { background-color: var(--electric); }
+    .bottom-call-link:active,
+    .bottom-call-link.is-pressed {
+      background-color: var(--electric-dark);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.24);
+    }
+
     .bottom-call-link:focus-visible { outline: 3px solid var(--obsidian); outline-offset: -3px; }
 
     /* =====================================================================
@@ -2173,26 +2180,29 @@
   </script>
   <script>
     (function () {
-      var callBar = document.querySelector('.bottom-call-bar');
-      var viewport = window.visualViewport;
-      if (!callBar || !viewport) return;
+      var callLink = document.querySelector('.bottom-call-link');
+      if (!callLink) return;
 
-      var framePending = false;
-      function syncCallBarPosition() {
-        if (framePending) return;
-        framePending = true;
-        window.requestAnimationFrame(function () {
-          framePending = false;
-          var viewportBottom = viewport.offsetTop + viewport.height;
-          var offset = Math.max(0, document.documentElement.clientHeight - viewportBottom);
-          callBar.style.setProperty('--visual-viewport-bottom-offset', offset + 'px');
-        });
+      function setPressed() {
+        callLink.classList.add('is-pressed');
       }
 
-      viewport.addEventListener('resize', syncCallBarPosition);
-      viewport.addEventListener('scroll', syncCallBarPosition);
-      window.addEventListener('resize', syncCallBarPosition);
-      syncCallBarPosition();
+      function clearPressed() {
+        callLink.classList.remove('is-pressed');
+      }
+
+      if ('PointerEvent' in window) {
+        callLink.addEventListener('pointerdown', setPressed);
+      } else {
+        callLink.addEventListener('touchstart', setPressed, { passive: true });
+      }
+
+      window.addEventListener('pointerup', clearPressed);
+      window.addEventListener('pointercancel', clearPressed);
+      window.addEventListener('touchend', clearPressed, { passive: true });
+      window.addEventListener('touchcancel', clearPressed, { passive: true });
+      window.addEventListener('blur', clearPressed);
+      document.addEventListener('visibilitychange', clearPressed);
     }());
   </script>
 </body>
