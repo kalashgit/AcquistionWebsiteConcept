@@ -658,15 +658,13 @@
     .video-preview {
       position: relative;
       overflow: hidden;
+      aspect-ratio: 16 / 9;
       border-radius: 18px;
       background-color: var(--obsidian);
       box-shadow: var(--shadow-card);
-      cursor: pointer;
     }
 
-    .video-preview img { display: block; width: ; height: 220px; object-fit: cover; opacity: 0.8; transition: transform 0.45s ease; }
-    @media (min-width: 640px) { .video-preview img { height: 245px; } }
-    .video-preview:hover img { transform: scale(1.04); }
+    .video-preview video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     .video-overlay {
       position: absolute;
@@ -687,20 +685,6 @@
       font-weight: 700;
     }
 
-    .video-play-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-
-    .video-play-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 64px;
-      height: 64px;
-      border-radius: 9999px;
-      background-color: var(--electric);
-      color: var(--white);
-      box-shadow: var(--shadow-cta);
-    }
-
     .video-caption {
       position: absolute;
       left: 16px;
@@ -714,18 +698,6 @@
 
     .video-caption-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
     .video-caption-time { border-radius: 6px; background-color: rgba(0, 0, 0, 0.55); padding: 2px 8px; font-size: 11px; font-weight: 600; }
-
-    .video-note {
-      margin-top: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(124, 58, 237, 0.3);
-      background-color: rgba(124, 58, 237, 0.08);
-      padding: 12px 16px;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--obsidian);
-    }
 
     .form-card-heading {
       margin: 36px 0 0 0;
@@ -1253,27 +1225,14 @@
         </div>
 
         <div class="video-preview-wrap reveal">
-          <div id="video-preview" class="video-preview" role="button" tabindex="0" aria-label="Preview how Roofing South East Ltd inspects and fabricates roofings">
-            <img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                 onerror="this.src='https://placehold.co/800x450/141210/FFFFFF?text=Roofing+South+East+Ltd'"
-                 alt="Architectural roofing inspection and standing seam installation in Kent" />
-            <div class="video-overlay"></div>
-            <span class="video-badge">Spec Brief &bull; Chilham</span>
-            <div class="video-play-wrap">
-              <div class="video-play-btn">
-                <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-              </div>
-            </div>
+          <div id="video-preview" class="video-preview">
+            <video src="ScreenRecording_12-29-2026%2011-10-19_1.mov" playsinline muted loop preload="metadata" aria-label="Roofing South East active installation walkthrough"></video>
+            <div class="video-overlay" aria-hidden="true"></div>
+            <span class="video-badge">Site Walkthrough</span>
             <div class="video-caption">
-              <span class="video-caption-title">Roofing South East &bull; Service Overview</span>
-              <span class="video-caption-time">01:45</span>
+              <span class="video-caption-title">Roofing South East &bull; Active Install</span>
+              <span class="video-caption-time">00:09</span>
             </div>
-          </div>
-
-          <div id="video-note" class="video-note is-hidden">
-            Roofing South East offers a turnkey roofing service, from design assistance and material specification through to finished and warranted installation.
           </div>
         </div>
 
@@ -1992,11 +1951,23 @@
         });
       }
 
-      // Video preview note toggle
-      var videoPreview = document.getElementById('video-preview');
-      var videoNote = document.getElementById('video-note');
-      if (videoPreview && videoNote) {
-        videoPreview.addEventListener('click', function () { videoNote.classList.toggle('is-hidden'); });
+      var roofingVideo = document.querySelector('#video-preview video');
+      if (roofingVideo && 'IntersectionObserver' in window) {
+        var videoObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+              var playPromise = roofingVideo.play();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(function (error) {
+                  if (error.name !== 'AbortError') console.error('Unable to autoplay the roofing video:', error);
+                });
+              }
+            } else {
+              roofingVideo.pause();
+            }
+          });
+        }, { threshold: 0.4 });
+        videoObserver.observe(roofingVideo);
       }
 
       // Centered Quote Modal
